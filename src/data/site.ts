@@ -46,10 +46,10 @@ const brandProcess = [
 
 export const sides = {
   front: {
-    title: 'Eliza Popelinova — Senior Product Designer',
+    title: 'Eliza Popelinova — UX/UI Designer & Researcher',
     role: 'Complex <b>fintech and AI</b> products, made <b>clear</b>',
     pitch: '',
-    pitchSub: 'Senior Product Designer bringing order from the first wireframe to launch.',
+    pitchSub: 'UX/UI designer and researcher bringing order from the first wireframe to launch.',
     process,
     photo: '/images/eliza-home.webp', photoPos: '62% 35%',
     socials: [socials.linkedin, socials.behance, socials.email, socials.cv],

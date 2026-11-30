@@ -5,7 +5,7 @@ interface Props { title: string; side: 'front' | 'back'; description?: string; i
 const { title, side, description: desc, image = '/og.jpg', noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site).href;
-const description = desc ?? 'Eliza Popelinova, Senior Product Designer in Vancouver. Product work on the front, brand and visual work on the back.';
+const description = desc ?? 'Eliza Popelinova, UX/UI Designer and Researcher in Calgary. Product work on the front, brand and visual work on the back.';
 ---
 <!doctype html>
 <html lang="en" data-side={side}>

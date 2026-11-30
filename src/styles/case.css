@@ -496,12 +496,12 @@ html:has(.cp-story.brand), body:has(.cp-story.brand) { background: #0b0b0a; }
 
 /* context: banks > bureaus > report > score, a green pulse runs along the line */
 .ph.chain, .stage .ph.chain { background: none; padding: 0; overflow: visible; transform: none; container-type: size; box-shadow: none; display: grid; place-items: center; }
-.ph.chain .cn { position: relative; width: 88cqw; display: flex; justify-content: space-between; align-items: flex-start; }
-.ph.chain .ln { position: absolute; left: 12.5%; right: 12.5%; top: 36px; height: 4px; border-radius: 4px; background: rgba(17,17,17,.09); }
+.ph.chain .cn { position: relative; width: 88cqw; max-width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+.ph.chain .ln { position: absolute; left: calc(50% / var(--n, 4)); right: calc(50% / var(--n, 4)); top: 36px; height: 4px; border-radius: 4px; background: rgba(17,17,17,.09); }
 .ph.chain .ln.go { background: var(--c); opacity: 0; transform: scaleX(0); transform-origin: 0 50%; }
-.ph.chain .st { position: relative; z-index: 1; width: 25%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.ph.chain .sc { width: 76px; height: 76px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; box-shadow: 0 0 0 8px var(--pn, #F6F6F4), 0 10px 24px rgba(17,17,17,.08), 0 2px 6px rgba(17,17,17,.05); }
-.ph.chain .sc svg { width: 34px; height: 34px; }
+.ph.chain .st { position: relative; z-index: 1; width: calc(100% / var(--n, 4)); min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.ph.chain .cc { width: 76px; height: 76px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; box-shadow: 0 0 0 8px var(--pn, #F6F6F4), 0 10px 24px rgba(17,17,17,.08), 0 2px 6px rgba(17,17,17,.05); }
+.ph.chain .cc svg { width: 34px; height: 34px; }
 .ph.chain .st b { font-size: 14px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); max-width: 116px; }
 .m-vis.v-single .ph.chain { aspect-ratio: 16 / 7; }
 @media (prefers-reduced-motion: no-preference) {
@@ -805,8 +805,8 @@ html:has(.cp-story.brand), body:has(.cp-story.brand) { background: #0b0b0a; }
 .m-vis .ph.trio .lb { white-space: normal; text-align: center; font-size: 11px; line-height: 1.15; padding: 4px 8px; border-radius: 12px; }
 .m-vis .ph.trio .lb .ic { display: none; }
 @media (max-width: 599px) {
-  .ph.chain .sc { width: 56px; height: 56px; box-shadow: 0 0 0 6px var(--pn, #F6F6F4), 0 8px 18px rgba(17,17,17,.08), 0 2px 5px rgba(17,17,17,.05); }
-  .ph.chain .sc svg { width: 26px; height: 26px; }
+  .ph.chain .cc { width: 56px; height: 56px; box-shadow: 0 0 0 6px var(--pn, #F6F6F4), 0 8px 18px rgba(17,17,17,.08), 0 2px 5px rgba(17,17,17,.05); }
+  .ph.chain .cc svg { width: 26px; height: 26px; }
   .ph.chain .ln { top: 26px; }
   .ph.chain .cf { top: 28px; }
   .ph.chain .st b { font-size: 11.5px; max-width: 72px; line-height: 1.2; }
@@ -1378,3 +1378,18 @@ html:has(.cp-story.dk), body:has(.cp-story.dk) { background: #0b0b0a; }
 /* brand book slide: whole slide on a flat coloured panel */
 .ph.has-img.slide, .lt .ph.has-img.slide { padding: 6%; display: flex; align-items: center; background: var(--pn); }
 .ph.has-img.slide img { height: auto; width: 100%; height: auto; border-radius: 12px; object-fit: contain; }
+
+/* phone and tablet: the research-evidence frame follows its content and never outgrows the screen */
+@media (max-width: 899px) {
+  .m-vis .ph.ev { overflow: hidden; border-radius: var(--r, 18px); aspect-ratio: auto !important; height: auto; }
+  .m-vis .ev-w { position: relative; inset: auto; }
+  .m-vis .ev-top { padding: 18px 16px 16px; }
+  .m-vis .ev-bot.pn { padding: 16px; }
+  .m-vis .ev-st, .m-vis .ev-k { grid-template-columns: minmax(0, 1fr); }
+  .m-vis .ev-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m-vis .ev-c, .m-vis .ev-kc { min-width: 0; }
+  .m-vis .ev-top h3 { font-size: 18px; }
+  .m-vis .ev-v { font-size: 34px; white-space: nowrap; }
+  .m-vis .ev-bot.pn { gap: 22px; }
+  .m-vis .ev-f { grid-area: auto; opacity: 1; pointer-events: auto; }
+}
