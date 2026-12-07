@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { works, skills, projectCount } from '../../data/works';
+import { cases } from '../../data/cases';
+const productCases = ['pinkwallet', 'green-credit-score', 'lapunzel'].map((slug) => cases.find((c) => c.slug === slug)!);
 const caseHref = (w: (typeof works)[number]) => (w.caseSlug ? `/work/${w.caseSlug}` : '');
 ---
 <Base title="All work · Eliza Popelinova" side="back" description="Single works by skill: brand, print, web and product design.">
@@ -13,6 +15,17 @@ const caseHref = (w: (typeof works)[number]) => (w.caseSlug ? `/work/${w.caseSlu
       </div>
       <span class="wp-count" id="wp-count" aria-live="polite">{works.length} works from {projectCount} projects</span>
     </div>
+    <section class="wp-product" aria-labelledby="wp-prod-h">
+      <h2 id="wp-prod-h" class="wp-prod-h">Product design</h2>
+      <div class="wp-prod-row">
+        {productCases.map((c) => (
+          <a class="wp-prod" href={`/work/${c.slug}`} style={`--c:${c.color}`}>
+            <span class="wp-prod-art"><img src={c.image} alt={`${c.name} cover`} loading="lazy" decoding="async" /><span class="wp-prod-tags"><span>{c.name}</span>{c.tags.slice(0, 2).map((t) => <span>{t}</span>)}</span></span>
+            <span class="wp-prod-h2">{c.headline}</span>
+          </a>
+        ))}
+      </div>
+    </section>
     <div class="wp-grid" id="wp-grid">
       {works.map((w, i) => (
         <button type="button" class="wp-item" data-i={i} data-skill={w.skill.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')} data-project={w.project} data-role={w.role} data-note={w.note} data-case={caseHref(w)} data-side={w.side} aria-label={`${w.alt}. Open`}>

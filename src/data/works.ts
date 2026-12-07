@@ -11,7 +11,7 @@ const tor = (src: string, alt: string, skill: string, note: string): Work => ({ 
 const reb = (src: string, alt: string, skill: string, note: string, role: Work['role'] = 'mine'): Work => ({ src: P + src, alt, project: 'Re:Boot Hub', skill, role, note, caseSlug: 'reboot-hub', side: 'brand' });
 const prod = (src: string, alt: string, project: string, caseSlug: string, note: string, skill = 'Product design'): Work => ({ src: P + src, alt, project, skill, role: 'mine', note, caseSlug, side: 'product' });
 
-export const works: Work[] = [
+const allWorks: Work[] = [
   // Product design: screens from the product cases
   prod('pinkwallet-hero.webp', 'PinkWallet home screens in dark and light themes', 'PinkWallet', 'pinkwallet', 'Wallet screens for first-time crypto users.'),
   prod('pw-swap.webp', 'PinkWallet swap flow on three phones', 'PinkWallet', 'pinkwallet', 'Swap flow.'),
@@ -72,16 +72,16 @@ export const works: Work[] = [
   reb('reb-p9.webp', 'Re:Boot Hub sweatshirt and business card on a monitor', 'Business cards', 'Branded items in the brand book.'),
 ];
 
+// The brand side shows brand skills only: product screens stay in their own cases.
+export const works: Work[] = allWorks.filter((w) => w.side === 'brand');
+
 const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const skillSlug = slug;
 
-// chips: Product design first, then the rest by number of works
+// chips: by number of works, then alphabetically
 export const skills = (() => {
   const m = new Map<string, number>();
   works.forEach((w) => m.set(w.skill, (m.get(w.skill) ?? 0) + 1));
-  const list = [...m.entries()].map(([name, count]) => ({ name, slug: slug(name), count }));
-  const pd = list.filter((s) => s.name === 'Product design');
-  const rest = list.filter((s) => s.name !== 'Product design').sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  return [...pd, ...rest];
+  return [...m.entries()].map(([name, count]) => ({ name, slug: slug(name), count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 })();
 export const projectCount = new Set(works.map((w) => w.project)).size;
