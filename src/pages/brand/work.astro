@@ -1,30 +1,28 @@
 ---
-import { readFileSync } from 'node:fs';
-import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import { works, skills } from '../../data/works';
 import { cases } from '../../data/cases';
 
-// One card per project. Each card shows up to three pictures at their own proportions (nothing cropped).
-const ratio = new Map<string, number>();
-for (const w of works) {
-  if (ratio.has(w.src)) continue;
-  const m = await sharp(readFileSync('public' + w.src)).metadata();
-  ratio.set(w.src, (m.width ?? 3) / (m.height ?? 2));
-}
+// A skill page lists the cases that contain that skill. Each card is the case's own cover, exactly as on the home tile.
+// A click opens the case on the screen where that skill lives.
+const anchorOverride: Record<string, string> = {
+  'Sequoia|Website': 'website', 'Ben AI|Website': 'web-a', 'Ben AI|Landing pages': 'web-c',
+};
 const projects = [...new Set(works.map((w) => w.project))];
 const card = (project: string, skill?: string) => {
   const own = works.filter((w) => w.project === project && (!skill || w.skill === skill));
-  const first = own[0];
-  const c = cases.find((x) => x.slug === first.caseSlug);
-  return { project, skill: skill ?? 'all', slug: first.caseSlug!, headline: c?.headline ?? '', color: c?.color ?? '#888', side: first.side, pics: own.slice(0, 3), skillName: skill ?? '' };
+  const slug = own[0].caseSlug!;
+  const c = cases.find((x) => x.slug === slug)!;
+  const screens = c.show?.screens ?? [];
+  const found = skill ? (anchorOverride[`${project}|${skill}`] ?? screens.find((sc) => own.some((w) => JSON.stringify(sc).includes(w.src)))?.id) : undefined;
+  return { c, href: `/work/${slug}${found ? `#${found}` : ''}` };
 };
 const groups = [
   { slug: 'all', name: 'All', count: projects.length, cards: projects.map((p) => card(p)) },
   ...skills.map((k) => ({ slug: k.slug, name: k.name, count: k.count, cards: projects.filter((p) => works.some((w) => w.project === p && w.skill === k.name)).map((p) => card(p, k.name)) })),
 ];
 ---
-<Base title="All work · Eliza Popelinova" side="back" description="Work by skill: brand, print, web and product design.">
+<Base title="Work by skill · Eliza Popelinova" side="back" description="Brand, print, web and visual work, by skill.">
   <main class="work-page">
     <div class="wp-head">
       <a class="wp-back" href="/brand">← Back</a>
@@ -33,13 +31,13 @@ const groups = [
       </div>
     </div>
     <div class="wp-cards">
-      {groups.map((g) => g.cards.map((c) => (
-        <a class="wp-card" href={`/work/${c.slug}`} data-skill={g.slug} style={`--c:${c.color}`} hidden>
-          <span class="wp-tags"><span>{c.project}</span>{c.skillName && <span>{c.skillName}</span>}</span>
-          <span class="wp-pics">
-            {c.pics.map((w) => <span class="wp-pic" style={`--r:${ratio.get(w.src)!.toFixed(3)}`}><img src={w.src} alt={w.alt} loading="lazy" decoding="async" /></span>)}
-          </span>
-          <span class="wp-h">{c.headline}</span>
+      {groups.map((g) => g.cards.map(({ c, href }) => (
+        <a href={href} class="tile case" data-skill={g.slug} style={`--c:${c.color}`} hidden>
+          <div class="art">
+            {c.image && <img src={c.image} alt={`${c.name} cover`} loading="lazy" decoding="async" />}
+            <div class="tags">{!c.hideName && <span>{c.name}</span>}{c.tags.map((t) => <span>{t}</span>)}</div>
+          </div>
+          <div class="meta"><h2>{c.headline}</h2></div>
         </a>
       )))}
     </div>
@@ -47,7 +45,7 @@ const groups = [
   <script is:inline>
     (function () {
       var chips = [].slice.call(document.querySelectorAll('.wp-chips button'));
-      var cards = [].slice.call(document.querySelectorAll('.wp-card'));
+      var cards = [].slice.call(document.querySelectorAll('.wp-cards .case'));
       function apply(slug, push) {
         cards.forEach(function (el) { el.hidden = el.dataset.skill !== slug; });
         chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.skill === slug ? 'true' : 'false'); });
@@ -56,6 +54,17 @@ const groups = [
       chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.skill, true); }); });
       var q = new URLSearchParams(location.search).get('skill');
       apply(q && chips.some(function (c) { return c.dataset.skill === q; }) ? q : 'all', false);
+      // same pointer drift as on the home covers
+      if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        cards.forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(2));
+            el.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(2));
+          });
+          el.addEventListener('pointerleave', function () { el.style.setProperty('--px', '0'); el.style.setProperty('--py', '0'); });
+        });
+      }
     })();
   </script>
 </Base>

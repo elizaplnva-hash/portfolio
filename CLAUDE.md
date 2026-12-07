@@ -7,7 +7,7 @@ One sheet that fits one screen (desktop 4×3 grid, 100dvh, min 780px). Front = P
 
 ## Where content lives
 - `src/data/site.ts`: per side — intro (`role` = headline, may hold `<b>`; `pitchSub` = one grey line), photo + `photoPos`, socials, shared `process` steps, turn tile copy.
-- `src/data/cases.ts`: cases (order, `big`, `tags`, `headline`, `color`, `image`, `phones`, `desk`, `mark`) and each case page as `screens` of blocks. `bySide()` hides parked slugs (`world-of-colors`, `bobyard`, `fantabase`; their pages still exist). Both sides end with the white/black "turn" tile in the bottom-right cell. /brand/work: one card per project per skill, up to 3 pictures at their own proportions; skill counts are projects.
+- `src/data/cases.ts`: cases (order, `big`, `tags`, `headline`, `color`, `image`, `phones`, `desk`, `mark`) and each case page as `screens` of blocks. `bySide()` hides parked slugs (`world-of-colors`, `bobyard`, `fantabase`; their pages still exist). Both sides end with the white/black "turn" tile in the bottom-right cell. /brand/work: a skill lists the cases that contain it as the same cover tiles as the home sheet (never re-cropped); the link jumps to the screen where the skill lives (`/work/<slug>#<screen id>`); skill counts are projects; brand skills only (Product design is not a skill; the flip tile leads to product work).
 - Edit copy there, not in components.
 
 ## Home (front)

@@ -72,18 +72,16 @@ const allWorks: Work[] = [
   reb('reb-p9.webp', 'Re:Boot Hub sweatshirt and business card on a monitor', 'Business cards', 'Branded items in the brand book.'),
 ];
 
-export const works: Work[] = allWorks;
+// The brand side lists brand skills only; product screens live in their own cases (the flip tile leads there).
+export const works: Work[] = allWorks.filter((w) => w.side === 'brand');
 
 const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const skillSlug = slug;
 
-// Skills: Product design first, then the rest. Counts are projects, not pictures.
+// Skills by number of projects (not pictures), then alphabetically
 export const skills = (() => {
   const m = new Map<string, Set<string>>();
   works.forEach((w) => { if (!m.has(w.skill)) m.set(w.skill, new Set()); m.get(w.skill)!.add(w.project); });
-  const list = [...m.entries()].map(([name, set]) => ({ name, slug: slug(name), count: set.size }));
-  const pd = list.filter((k) => k.name === 'Product design');
-  const rest = list.filter((k) => k.name !== 'Product design').sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  return [...pd, ...rest];
+  return [...m.entries()].map(([name, set]) => ({ name, slug: slug(name), count: set.size })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 })();
 export const projectCount = new Set(works.map((w) => w.project)).size;
