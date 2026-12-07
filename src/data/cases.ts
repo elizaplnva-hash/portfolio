@@ -952,5 +952,5 @@ export const cases: CaseData[] = [
 // cases whose pages exist but are not on the home sheet yet
 for (const c of cases) { tidyDeep(c.screens); c.headline = tidyDeep(c.headline, "headline"); }
 
-const parked = new Set(['world-of-colors', 'bobyard']);
+const parked = new Set(['world-of-colors', 'bobyard', 'fantabase']);
 export const bySide = (side: Side) => cases.filter((c) => c.side === side && !parked.has(c.slug));

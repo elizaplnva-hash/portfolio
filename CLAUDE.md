@@ -7,7 +7,7 @@ One sheet that fits one screen (desktop 4×3 grid, 100dvh, min 780px). Front = P
 
 ## Where content lives
 - `src/data/site.ts`: per side — intro (`role` = headline, may hold `<b>`; `pitchSub` = one grey line), photo + `photoPos`, socials, shared `process` steps, turn tile copy.
-- `src/data/cases.ts`: cases (order, `big`, `tags`, `headline`, `color`, `image`, `phones`, `desk`, `mark`) and each case page as `screens` of blocks. `bySide()` hides parked slugs (`world-of-colors`, `reboot-hub`, `bobyard`; their pages still exist).
+- `src/data/cases.ts`: cases (order, `big`, `tags`, `headline`, `color`, `image`, `phones`, `desk`, `mark`) and each case page as `screens` of blocks. `bySide()` hides parked slugs (`world-of-colors`, `bobyard`, `fantabase`; their pages still exist). Both sides end with the white/black "turn" tile in the bottom-right cell. /brand/work: one card per project per skill, up to 3 pictures at their own proportions; skill counts are projects.
 - Edit copy there, not in components.
 
 ## Home (front)
@@ -28,7 +28,7 @@ One sheet that fits one screen (desktop 4×3 grid, 100dvh, min 780px). Front = P
 - Keep it fast: no UI frameworks; client JS only for pointer effects, cover measuring and the curl.
 
 ## Facts policy
-No fabricated metrics. Confirmed headline metrics: Lapunzel −20% exits (client GA4 report), PinkWallet 80% finished onboarding (client analytics). Jam Social 2.5× is confirmed by the owner; the case page should still state where the number comes from. Green Credit Score has no measured result: "five seconds" is a design goal, never a result. PinkWallet and Green Credit Score were agency projects: name the agency (Danart) on those two cases (owner decision, 14 Nov 2026). Her lead there is the Design Manager (never "director"): on PinkWallet the Design Manager handled client communication and review while Eliza did the design. Title on site: UX/UI Designer & Researcher (changed 30 Nov 2026 for the job search). Location chip: Calgary, AB + separate "Open to relocation" chip.
+No fabricated metrics. Confirmed headline metrics: Lapunzel −20% exits (client GA4 report), PinkWallet 80% finished onboarding (client analytics). Jam Social 2.5× is confirmed by the owner; the case page should still state where the number comes from. Green Credit Score has no measured result: "five seconds" is a design goal, never a result. PinkWallet and Green Credit Score were agency projects: name the agency (Danart) on those two cases (owner decision, 14 Nov 2026). Her lead there is the Design Manager (never "director"): on PinkWallet the Design Manager handled client communication and review while Eliza did the design. Title on site: UX/UI Designer & Researcher (changed 30 Nov 2026 for the job search). Location chip: Vancouver, BC (7 Dec 2026, final interview); no "Open to relocation" chip.
 
 ## Workflow
 `npm run dev` / `npm run build`. Work on `feat/links`, push, review the Vercel preview URL. Merge to `main` only when the owner explicitly says so ("влей").

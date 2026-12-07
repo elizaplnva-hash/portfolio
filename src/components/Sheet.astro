@@ -1,7 +1,7 @@
 ---
 import { sides, type Side } from '../data/site';
 import Icon from './Icon.astro';
-import { skills as workSkills, works } from '../data/works';
+import { skills as workSkills } from '../data/works';
 interface Props { side: Side; }
 const { side } = Astro.props;
 const s = sides[side];
@@ -37,11 +37,10 @@ const hues = ['#E0408F', '#5B6EF0', '#8A3FD0', '#22A55E'];
     <section class="tile skillsTile" aria-labelledby="sk-h">
       <h2 id="sk-h" class="tag">Skills</h2>
       <ul class="sk-list">
-        {workSkills.slice(0, 7).map((k) => (
+        {workSkills.slice(0, 8).map((k) => (
           <li><a href={`/brand/work?skill=${k.slug}`}><span>{k.name}</span><i>{k.count}</i></a></li>
         ))}
       </ul>
-      <a class="sk-all" href="/brand/work">All work <i>{works.length}</i></a>
     </section>
   ) : (
   <section class="tile process" aria-labelledby="proc-h">
@@ -77,7 +76,7 @@ const hues = ['#E0408F', '#5B6EF0', '#8A3FD0', '#22A55E'];
     </a>
   ))}
 
-  {side === 'front' && (
+  {(
     <a href={s.turn.href} class="tile turn" aria-label={s.turn.label}>
       <small>{s.turn.small}</small>
       <h2>{s.turn.big}</h2>

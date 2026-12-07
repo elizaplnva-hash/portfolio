@@ -9,16 +9,16 @@ const seq = (src: string, alt: string, skill: string, note: string, role: Work['
 const ben = (src: string, alt: string, skill: string, note: string, role: Work['role'] = 'mine'): Work => ({ src: P + src, alt, project: 'Ben AI', skill, role, note, caseSlug: 'ben-ai', side: 'brand' });
 const tor = (src: string, alt: string, skill: string, note: string): Work => ({ src: P + src, alt, project: 'Insider Talks', skill, role: 'contributed', note, caseSlug: 'insider-talks', side: 'brand' });
 const reb = (src: string, alt: string, skill: string, note: string, role: Work['role'] = 'mine'): Work => ({ src: P + src, alt, project: 'Re:Boot Hub', skill, role, note, caseSlug: 'reboot-hub', side: 'brand' });
-const prod = (src: string, alt: string, project: string, caseSlug: string, note: string, skill = 'Product design'): Work => ({ src: P + src, alt, project, skill, role: 'mine', note, caseSlug, side: 'product' });
+const prod = (src: string, alt: string, project: string, caseSlug: string, note: string): Work => ({ src: P + src, alt, project, skill: 'Product design', role: 'mine', note, caseSlug, side: 'product' });
 
 const allWorks: Work[] = [
   // Product design: screens from the product cases
   prod('pinkwallet-hero.webp', 'PinkWallet home screens in dark and light themes', 'PinkWallet', 'pinkwallet', 'Wallet screens for first-time crypto users.'),
   prod('pw-swap.webp', 'PinkWallet swap flow on three phones', 'PinkWallet', 'pinkwallet', 'Swap flow.'),
   prod('pw-onboarding.webp', 'PinkWallet onboarding screens with the PIG assistant', 'PinkWallet', 'pinkwallet', 'Onboarding.'),
-  prod('pw-system.webp', 'PinkWallet UI kit: coins, lists, buttons and states', 'PinkWallet', 'pinkwallet', 'UI kit in two themes.', 'Design system'),
+  prod('pw-system.webp', 'PinkWallet UI kit: coins, lists, buttons and states', 'PinkWallet', 'pinkwallet', 'UI kit in two themes.'),
   prod('gcs-dashboard.webp', 'Green Credit Score dashboard with three bureau scores', 'Green Credit Score', 'green-credit-score', 'Dashboard.'),
-  prod('gcs-landing.webp', 'Green Credit Score landing page and phone view', 'Green Credit Score', 'green-credit-score', 'Landing page.', 'Landing pages'),
+  prod('gcs-landing.webp', 'Green Credit Score landing page and phone view', 'Green Credit Score', 'green-credit-score', 'Landing page.'),
   prod('jam-hifi.webp', 'Jam Social analytics screens on three phones', 'Jam Social', 'jam', 'Analytics screens.'),
   prod('jam-home.webp', 'Jam Social app screens', 'Jam Social', 'jam', 'App screens.'),
   prod('lap-hero.webp', 'Lapunzel store on three phones', 'Lapunzel', 'lapunzel', 'Mobile store.'),
@@ -72,16 +72,18 @@ const allWorks: Work[] = [
   reb('reb-p9.webp', 'Re:Boot Hub sweatshirt and business card on a monitor', 'Business cards', 'Branded items in the brand book.'),
 ];
 
-// The brand side shows brand skills only: product screens stay in their own cases.
-export const works: Work[] = allWorks.filter((w) => w.side === 'brand');
+export const works: Work[] = allWorks;
 
 const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const skillSlug = slug;
 
-// chips: by number of works, then alphabetically
+// Skills: Product design first, then the rest. Counts are projects, not pictures.
 export const skills = (() => {
-  const m = new Map<string, number>();
-  works.forEach((w) => m.set(w.skill, (m.get(w.skill) ?? 0) + 1));
-  return [...m.entries()].map(([name, count]) => ({ name, slug: slug(name), count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const m = new Map<string, Set<string>>();
+  works.forEach((w) => { if (!m.has(w.skill)) m.set(w.skill, new Set()); m.get(w.skill)!.add(w.project); });
+  const list = [...m.entries()].map(([name, set]) => ({ name, slug: slug(name), count: set.size }));
+  const pd = list.filter((k) => k.name === 'Product design');
+  const rest = list.filter((k) => k.name !== 'Product design').sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  return [...pd, ...rest];
 })();
 export const projectCount = new Set(works.map((w) => w.project)).size;
