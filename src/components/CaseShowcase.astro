@@ -259,7 +259,7 @@ const mail = 'mailto:elizaplnva@gmail.com';
     .sc-stack { container-type: normal; display: grid; gap: 8px; padding: 8px; }
     .sk { position: relative; left: auto; top: auto; width: auto; transform: none !important; }
     .sk .pg::after { display: none; }
-    .sc-screen .sc-ph:first-child { grid-column: auto !important; }
+    .sc-screen .sc-ph { grid-column: auto !important; grid-row: auto !important; } /* desktop cell placements would add a second column */
     .sc-card { position: static; width: auto; margin-top: 4px; display: none; }
     .about-on .sc-card { display: block; }
     /* the first screen's title and intro show without the About switch, above the first picture */
