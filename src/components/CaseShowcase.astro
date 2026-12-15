@@ -271,8 +271,8 @@ const mail = 'mailto:elizaplnva@gmail.com';
     .sc-full.padded, .sc-ph.fit:has(> img) { padding: 16px; }
     .sc-full.padded img, .sc-ph.fit img { border-radius: 10px; }
     /* website pages: two even columns, each showing the top of its page */
-    .sc-cell.sc-twin { min-height: 0; height: 520px; display: grid; grid-template-columns: 1fr 1fr !important; justify-content: stretch; gap: 8px !important; padding: 16px 12px 0 !important; }
-    .sc-twin .tw, .sc-twin .tw:first-child, .sc-twin .tw:last-child { height: 100% !important; margin-top: 0 !important; align-self: stretch !important; border-radius: 8px 8px 0 0 !important; transform: none !important; }
-    .sc-twin .tw img, .sc-twin .tw:first-child img, .sc-twin.cols .tw img, .sc-twin.cols.swap .tw:last-child img { position: absolute; inset: auto; top: 0 !important; left: 0; width: 100%; height: auto !important; object-fit: initial; border-radius: 0; }
+    .sc-cell.sc-twin { min-height: 0; height: auto; display: grid; grid-template-columns: 1fr 1fr !important; align-items: start; justify-content: stretch; gap: 8px !important; padding: 12px !important; }
+    .sc-twin .tw, .sc-twin .tw:first-child, .sc-twin .tw:last-child { height: auto !important; max-height: 520px; margin-top: 0 !important; align-self: start !important; border-radius: 8px !important; transform: none !important; }
+    .sc-twin .tw img, .sc-twin .tw:first-child img, .sc-twin.cols .tw img, .sc-twin.cols.swap .tw:last-child img { position: static; display: block; inset: auto; width: 100%; height: auto !important; object-fit: initial; border-radius: 0; transform: none !important; }
   }
 </style>
