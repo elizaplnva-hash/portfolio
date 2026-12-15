@@ -263,7 +263,8 @@ const mail = 'mailto:elizaplnva@gmail.com';
     .sc-card { position: static; width: auto; margin-top: 4px; display: none; }
     .about-on .sc-card { display: block; }
     /* the first screen's title and intro show without the About switch, above the first picture */
-    .sc-card.wide { display: block; order: -1; margin: 0; opacity: 1; transform: none; pointer-events: auto; }
+    .sc-card.wide { display: block; order: -2; margin: 0; opacity: 1; transform: none; pointer-events: auto; }
+    .sc-links { position: static; order: -1; flex-wrap: wrap; }
     /* pictures show whole instead of being cropped to the cell */
     .sc-cell.sc-full, .sc-cell.sc-ph:has(> img) { min-height: 0; padding: 0; }
     .sc-full img, .sc-ph img { position: static; inset: auto; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; object-fit: initial; border-radius: 0; }
