@@ -315,14 +315,14 @@ const jam: Partial<CaseData> = {
 
     { id: 'client', nav: 'Client ask', title: ['Build it first,', 'test it later'],
       lede: 'Midway through, the founders asked us to start building analytics without validating it first.\nOur heuristic review and stakeholder interview showed a hard limit: Jam Social could count what happened on the card, like a tap on your LinkedIn button, but nothing after it.\nSo we changed the question. Not whether to add analytics, but which numbers would bring people back.',
-      visual: { layout: 'single', items: [{ label: 'What the app could count', spec: '', scope: [
-        { name: 'Card views', why: 'Jam Social already records them.', d: 'keep' },
-        { name: 'Taps on each link', why: 'Counted on the card, before the person leaves.', d: 'keep' },
-        { name: 'Activity on LinkedIn or Instagram', why: 'Happens outside the app. Parked until an outside API could reach it.', d: 'cut' },
-      ], alt: 'What Jam Social could count: card views and taps on each link, yes. Activity on LinkedIn or Instagram, no: it happens outside the app and was parked until an outside API could reach it.' }] } },
+      visual: { layout: 'single', items: [{ label: 'What the app could count', spec: '', alt: 'What Jam Social could count: card views and taps on each link. What it could not: activity on LinkedIn or Instagram after the tap.', compare: { cols: ['Could count', 'Couldn’t'], rows: [
+        { label: 'Card views', a: true, b: false },
+        { label: 'Taps on each link on the card', a: true, b: false },
+        { label: 'What happens on LinkedIn or Instagram after the tap', a: false, b: true },
+      ], note: 'Outside activity was parked until an outside API could reach it.' } }] } },
 
     { id: 'research', nav: 'Research', title: ['What people said,', 'not what we assumed'],
-      lede: 'Before designing a screen, we checked whether people wanted analytics at all.',
+      lede: 'Before designing a screen, we checked whether people wanted analytics at all: 14 interviews and a focus group of three, with early professionals aged 22 to 27.',
       blocks: [
         { type: 'pull', text: '“I shared my card with 20 people. Did anyone actually look at it?”' },
         { type: 'cards', items: [
@@ -331,14 +331,7 @@ const jam: Partial<CaseData> = {
           { icon: 'repeat', hi: true, label: 'Focus group', title: 'Without a reason to return, Jam Social is a one-time tool.' },
         ] },
       ],
-      visual: { layout: 'stack', items: [
-        { label: 'Who we talked to', spec: '', alt: '14 interviews and a focus group of 3, with early professionals aged 22 to 27.', stats: { lead: 'Who we talked to', nopct: true, items: [
-          { value: '14', text: 'Interviews' },
-          { value: '3', text: 'People in\nthe focus group' },
-          { value: '22–27', text: 'Age of the early\nprofessionals we met' },
-        ], source: 'Team research log, April 2024.' } },
-        { label: 'Interview board', spec: '', alt: 'The interview findings board, grouped into networking approach, resources used, privacy concerns and Jam analytics impressions.', pan: [{ src: '/images/jam-research.webp', wide: true, alt: 'The interview findings board' }] },
-      ] } },
+      visual: { layout: 'single', items: [{ label: 'Interview board', spec: '', alt: 'The interview findings board, grouped into networking approach, resources used, privacy concerns and Jam analytics impressions.', pan: [{ src: '/images/jam-research.webp', wide: true, alt: 'The interview findings board' }] }] } },
 
     { id: 'insight', nav: 'Insight', statement: true, title: ['People didn’t want numbers.', 'They wanted a reason to come back'] },
 
