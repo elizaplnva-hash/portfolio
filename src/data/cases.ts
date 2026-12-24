@@ -300,7 +300,7 @@ const jam: Partial<CaseData> = {
         { label: 'Timeline', value: '12 weeks\nSpring 2024' },
         { label: 'Responsibilities', value: 'Research, analytics feature\nUsability testing' },
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Jam Social', spec: '', src: '/images/jam-overview.webp', alt: 'Jam Social on three phones: the weekly analytics notification, the Analytics screen and the Instagram clicks screen' }] } },
+      visual: { layout: 'single', items: [{ label: 'Jam Social', spec: '', srcs: ['/images/jam-phone-lock.webp', '/images/jam-phone-analytics.webp'], alt: 'Jam Social on two phones: the weekly analytics notification on the lock screen, and the Analytics screen' }] } },
 
     { id: 'glance', nav: 'TLDR', title: ['Jam Social', 'at a glance'],
       blocks: [{ type: 'glance', items: [
@@ -321,6 +321,15 @@ const jam: Partial<CaseData> = {
         { label: 'What happens on LinkedIn or Instagram after the tap', a: false, b: true },
       ], note: 'Outside activity was parked until an outside API could reach it.' } }] } },
 
+    { id: 'team', nav: 'Collaboration', title: ['Two PMs,', 'two definitions of analytics'],
+      lede: 'The two product managers read “analytics” in two different ways, and one design couldn’t serve both.\nTwo workshops settled it: analytics should tell you what to do next.',
+      visual: { layout: 'single', items: [{ label: 'Four stages', spec: '', alt: 'Four stages. Listen: interviews, focus group, heuristic evaluation. Define: workshop one, problem statement, proto persona. Shape: workshop two, solution hypothesis, now, next, later. Prove: hi-fi prototype and 8 usability tests.', plan: [
+        { week: 'Stage 1', name: 'Listen', line: 'Hear people who swap cards at events.', tags: ['Interviews', 'Focus group', 'Heuristic evaluation'], color: '#a9b3f7' },
+        { week: 'Stage 2', name: 'Define', line: 'Agree on what analytics should do.', tags: ['Workshop 1', 'Problem statement', 'Proto persona'], color: '#8492f4' },
+        { week: 'Stage 3', name: 'Shape', line: 'Turn ideas into one bet.', tags: ['Workshop 2', 'Solution hypothesis', 'Now, next, later'], color: '#5B6EF0' },
+        { week: 'Stage 4', name: 'Prove', line: 'Test it with people before handoff.', tags: ['Hi-fi prototype', '8 usability tests'], color: '#3e4fcc' },
+      ] }] } },
+
     { id: 'research', nav: 'Research', title: ['What people said,', 'not what we assumed'],
       lede: 'Before designing a screen, we checked whether people wanted analytics at all: 14 interviews and a focus group of three, with early professionals aged 22 to 27.',
       blocks: [
@@ -335,14 +344,14 @@ const jam: Partial<CaseData> = {
 
     { id: 'insight', nav: 'Insight', statement: true, title: ['People didn’t want numbers.', 'They wanted a reason to come back'] },
 
-    { id: 'alignment', nav: 'Alignment', title: ['Two PMs,', 'two definitions of analytics'],
-      lede: 'A workshop turned them into one definition and three questions.',
-      blocks: [{ type: 'list', items: [
-        { icon: 'zap', label: 'How might we', title: 'Make analytics actionable, not just informational?' },
-        { icon: 'calendar-clock', label: 'How might we', title: 'Give people a reason to return between events?' },
-        { icon: 'shield', label: 'How might we', title: 'Surface insights without compromising privacy?' },
-      ] }],
-      visual: { layout: 'single', items: [{ label: 'Workshop', spec: '', alt: 'Workshop board of How-might-we notes grouped by theme: user engagement, analytics features, data security and privacy, personalization, feedback.', pan: [{ src: '/images/jam-workshop.webp', wide: true, alt: 'Workshop board of How-might-we notes grouped by theme' }] }] } },
+    { id: 'hypothesis', nav: 'Hypothesis', title: ['Three questions,', 'three parts of the product'],
+      lede: 'The second workshop turned the findings into How-might-we questions, and each one decided a piece of the design.',
+      blocks: [{ type: 'pull', text: 'We bet that seeing who engaged would tell people who to follow up with, and when.' }],
+      visual: { layout: 'single', items: [{ label: 'Three questions', spec: '', alt: 'Three How-might-we questions. People asked whether anyone looked at their card: how might we make analytics actionable, not just informational? It became the dashboard and weekly digest. Nothing brought them back between events: how might we give people a reason to return? It became follow-up reminders. Control over visibility came up unprompted: how might we surface insights without compromising privacy? It was planned for a later release.', hyps: [
+        { saw: 'People asked whether anyone looked at their card', icon: 'eye', q: 'Make analytics actionable, not just informational?', a: 'Became the dashboard and weekly digest' },
+        { saw: 'Nothing brought them back between events', icon: 'calendar', q: 'Give people a reason to return between events?', a: 'Became follow-up reminders' },
+        { saw: 'Control over visibility came up unprompted', icon: 'lock', q: 'Surface insights without compromising privacy?', a: 'Planned for a later release' },
+      ] }] } },
 
     { id: 'analytics', nav: 'Analytics', title: ['Analytics you', 'can skim'],
       lede: 'A dashboard and a weekly digest, built for a glance between events.',
@@ -363,7 +372,7 @@ const jam: Partial<CaseData> = {
       ] }],
       visual: { layout: 'single', items: [{ label: 'Follow-ups', spec: '', src: '/images/jam-follow.webp', alt: 'Jam Social: Notifications, Calendar and a connection Profile' }] } },
 
-    { id: 'testing', nav: 'Testing', title: ['8 usability tests,', '3 changes'],
+    { id: 'testing', nav: 'Validation', title: ['8 usability tests,', '3 changes'],
       blocks: [{ type: 'table', head: ['What we saw', 'What changed'], rows: [
         ['Icons alone on the bottom navigation', 'A text label under each icon'],
         ['Sections ran together on one screen', 'Dividers and color between them'],
