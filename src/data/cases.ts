@@ -286,43 +286,59 @@ const jam: Partial<CaseData> = {
   tint: '#E4E6FF',
   facts: [
     { label: 'Role', value: 'Product Designer' },
-    { label: 'Team', value: '2 designers, 2 PMs' },
-    { label: 'Timeline', value: '12 weeks' },
-    { label: 'Scope', value: 'Research to hi-fi prototype' },
+    { label: 'Collaboration', value: '1 UX designer, 2 PMs' },
+    { label: 'Timeline', value: '12 weeks, spring 2024' },
+    { label: 'Responsibilities', value: 'Research, analytics, testing' },
   ],
   summary: 'Jam Social is a digital business card: scan a QR code, share your contact.',
   screens: [
-    { id: 'overview', nav: 'Overview', title: ['Analytics was the ask.', 'A reason to come back was the need'],
-      lede: 'Jam Social is an existing networking app: scan a QR code, share your contact. The team asked whether to add analytics, and what kind would matter. I owned the research and the analytics feature.',
+    { id: 'overview', nav: 'Overview', title: ['Turning brief encounters', 'into lasting connections'],
+      lede: 'Jam Social is a digital business card: scan a QR code, and your contact is shared. The app was already live when its founders asked our team whether to add analytics, and what kind people would actually use.\nI was one of two designers working with two product managers. I owned the analytics feature, from interviews to a tested hi-fi prototype.',
       blocks: [{ type: 'meta', items: [
         { label: 'Role', value: 'Product Designer' },
-        { label: 'Team', value: '2 designers, 2 PMs' },
-        { label: 'Timeline', value: '12 weeks' },
-        { label: 'Scope', value: 'Research to hi-fi' },
+        { label: 'Collaboration', value: 'The designer on my team\nTwo product managers' },
+        { label: 'Timeline', value: '12 weeks\nSpring 2024' },
+        { label: 'Responsibilities', value: 'Research, analytics feature\nUsability testing' },
       ] }],
       visual: { layout: 'single', items: [{ label: 'Jam Social', spec: '', src: '/images/jam-overview.webp', alt: 'Jam Social on three phones: the weekly analytics notification, the Analytics screen and the Instagram clicks screen' }] } },
 
-    { id: 'problem', nav: 'Problem', title: ['Networking feels like', 'talking into a void'],
-      blocks: [
-        { type: 'quote', text: 'I shared my card with 20 people. Did anyone actually look at it?', by: 'Interview participant' },
-        { type: 'cards', items: [
-          { icon: 'eye-off', title: 'No signal after the scan' },
-          { icon: 'link', title: 'LinkedIn isn’t enough' },
-          { icon: 'rotate-ccw', hi: true, title: 'No reason to reopen the app' },
-        ] },
-      ],
-      visual: { layout: 'single', items: [{ label: 'Problem', spec: '', src: '/images/jam-problem.webp', alt: 'The existing Jam Social app: sign-up, the QR code card and the Jams form' }] } },
+    { id: 'glance', nav: 'TLDR', title: ['Jam Social', 'at a glance'],
+      blocks: [{ type: 'glance', items: [
+        { icon: 'alert-triangle', label: 'Problem', text: 'People shared their card and never heard back, so the app had nothing to show them after the first scan.', href: '#research' },
+        { icon: 'bulb', label: 'Solution', text: 'A skimmable dashboard of who opened your card and from where, plus reminders that say when to follow up.', href: '#analytics' },
+        { icon: 'chart-bar', label: 'Outcome', text: 'The client released four of our research suggestions. The analytics feature ended as a tested prototype.', href: '#outcome' },
+      ] }],
+      visual: { layout: 'single', items: [{ label: 'Before and after', spec: '', trio: [
+        { src: '/images/jam-problem.webp', label: 'Before', icon: 'history' },
+        { src: '/images/jam-hifi.webp', label: 'After', icon: 'sparkles' },
+      ], alt: 'Before: the existing Jam Social app with sign-up, the QR code card and the Jams form. After: the Instagram clicks screens with clicks per day and top demographics by job title.' }] } },
+
+    { id: 'client', nav: 'Client ask', title: ['Build it first,', 'test it later'],
+      lede: 'Midway through, the founders asked us to start building analytics without validating it first.\nOur heuristic review and stakeholder interview showed a hard limit: Jam Social could count what happened on the card, like a tap on your LinkedIn button, but nothing after it.\nSo we changed the question. Not whether to add analytics, but which numbers would bring people back.',
+      visual: { layout: 'single', items: [{ label: 'What the app could count', spec: '', scope: [
+        { name: 'Card views', why: 'Jam Social already records them.', d: 'keep' },
+        { name: 'Taps on each link', why: 'Counted on the card, before the person leaves.', d: 'keep' },
+        { name: 'Activity on LinkedIn or Instagram', why: 'Happens outside the app. Parked until an outside API could reach it.', d: 'cut' },
+      ], alt: 'What Jam Social could count: card views and taps on each link, yes. Activity on LinkedIn or Instagram, no: it happens outside the app and was parked until an outside API could reach it.' }] } },
 
     { id: 'research', nav: 'Research', title: ['What people said,', 'not what we assumed'],
+      lede: 'Before designing a screen, we checked whether people wanted analytics at all.',
       blocks: [
+        { type: 'pull', text: '“I shared my card with 20 people. Did anyone actually look at it?”' },
         { type: 'cards', items: [
-          { icon: 'route', label: 'Interviews', title: 'Analytics should reach beyond the app.' },
+          { icon: 'route', label: 'Interviews', title: 'Analytics has to count people who don’t have the app.' },
           { icon: 'lock', label: 'Interviews', title: 'Privacy is essential.', body: 'Control over who sees what came up unprompted in 7 of 10 interviews.' },
           { icon: 'repeat', hi: true, label: 'Focus group', title: 'Without a reason to return, Jam Social is a one-time tool.' },
         ] },
-        { type: 'note', text: '10+ interviews, one focus group, a competitor audit and a heuristic evaluation.' },
       ],
-      visual: { layout: 'single', items: [{ label: 'Research', spec: '', src: '/images/jam-research.webp', alt: 'The interview findings board' }] } },
+      visual: { layout: 'stack', items: [
+        { label: 'Who we talked to', spec: '', alt: '14 interviews and a focus group of 3, with early professionals aged 22 to 27.', stats: { lead: 'Who we talked to', nopct: true, items: [
+          { value: '14', text: 'Interviews' },
+          { value: '3', text: 'People in\nthe focus group' },
+          { value: '22–27', text: 'Age of the early\nprofessionals we met' },
+        ], source: 'Team research log, April 2024.' } },
+        { label: 'Interview board', spec: '', alt: 'The interview findings board, grouped into networking approach, resources used, privacy concerns and Jam analytics impressions.', pan: [{ src: '/images/jam-research.webp', wide: true, alt: 'The interview findings board' }] },
+      ] } },
 
     { id: 'insight', nav: 'Insight', statement: true, title: ['People didn’t want numbers.', 'They wanted a reason to come back'] },
 
@@ -333,16 +349,16 @@ const jam: Partial<CaseData> = {
         { icon: 'calendar-clock', label: 'How might we', title: 'Give people a reason to return between events?' },
         { icon: 'shield', label: 'How might we', title: 'Surface insights without compromising privacy?' },
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Workshop', spec: '', src: '/images/jam-workshop.webp', alt: 'Workshop board of How-might-we notes grouped by theme' }] } },
+      visual: { layout: 'single', items: [{ label: 'Workshop', spec: '', alt: 'Workshop board of How-might-we notes grouped by theme: user engagement, analytics features, data security and privacy, personalization, feedback.', pan: [{ src: '/images/jam-workshop.webp', wide: true, alt: 'Workshop board of How-might-we notes grouped by theme' }] }] } },
 
     { id: 'analytics', nav: 'Analytics', title: ['Analytics you', 'can skim'],
       lede: 'A dashboard and a weekly digest, built for a glance between events.',
       blocks: [{ type: 'cards', items: [
-        { icon: 'mouse-pointer-click', title: 'Clicks per Jam', body: 'By day' },
+        { icon: 'mouse-pointer-click', title: 'Clicks per Jam', body: 'By day and by channel' },
         { icon: 'briefcase', title: 'Top job titles', body: 'Who opens your Jams' },
         { icon: 'bell', hi: true, title: 'Weekly digest', body: 'Arrives as a notification' },
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Analytics', spec: '', src: '/images/jam-analytics.webp', alt: 'The new Analytics screen and the New Spreads weekly trends' }] } },
+      visual: { layout: 'single', items: [{ label: 'Analytics', spec: '', src: '/images/jam-analytics.webp', zoom: true, alt: 'The new Analytics screen and the New Spreads weekly trends' }] } },
 
     { id: 'followups', nav: 'Follow-ups', title: ['Analytics says who.', 'Reminders say when'],
       lede: 'Each connection gets a profile with event history, talking points and notes.',
@@ -356,11 +372,28 @@ const jam: Partial<CaseData> = {
 
     { id: 'testing', nav: 'Testing', title: ['8 usability tests,', '3 changes'],
       blocks: [{ type: 'table', head: ['What we saw', 'What changed'], rows: [
-        ['Icon-only navigation confused 5 of 8 testers', 'Text labels on the bottom navigation'],
-        ['Clarity was rated 2', 'Dividers and colour: rated 4.5'],
+        ['Icons alone on the bottom navigation', 'A text label under each icon'],
+        ['Sections ran together on one screen', 'Dividers and color between them'],
         ['Contact details came before context', 'Event context first, then the person'],
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Instagram analytics', spec: '', src: '/images/jam-hifi.webp', alt: 'The Instagram clicks screens: clicks per day and top demographics by industry and job title' }] } },
+      visual: { layout: 'single', items: [{ label: 'Test results', spec: '', alt: 'Usability test results: 5 of 8 testers got lost with icon-only navigation; the clarity rating went from 2 to 4.5 out of 5 after dividers and color.', metrics: [
+        { title: 'Hi-fi prototype, 8 tests', items: [
+          { value: '5 of 8', label: 'Got lost in navigation', note: 'with icons and no labels' },
+          { value: '2 → 4.5', label: 'Clarity rating', note: 'out of 5, before and after', pair: { before: 2, after: 4.5, max: 5, unit: '' } },
+        ] },
+      ] }] } },
+
+    { id: 'outcome', nav: 'Outcome', title: ['Four ideas shipped.', 'Analytics stayed a prototype'],
+      lede: 'Interviews also surfaced smaller fixes to the existing app. The client built and released four of them.\nThe analytics feature ended as a tested hi-fi prototype, handed over with a plan: conversion tracking first, then predictive notifications, then privacy controls and trends.',
+      visual: { layout: 'single', items: [{ label: 'Suggestions and releases', spec: '', alt: 'Suggestions from research and which the client released: multiple QR codes, a call-to-action button in the browser, auto-copy for browser links and adding people without the app were released; chat within spreads, search within spreads and tap to share were not.', compare: { cols: ['Suggested', 'Released'], rows: [
+        { label: 'Multiple QR codes for different settings', a: true, b: true },
+        { label: 'Call-to-action button in the browser', a: true, b: true },
+        { label: 'Auto-copy for links opened in the browser', a: true, b: true },
+        { label: 'Spreads that include people without the app', a: true, b: true },
+        { label: 'Chat within spreads', a: true, b: false },
+        { label: 'Search within spreads', a: true, b: false },
+        { label: 'Tap to share by NFC or Bluetooth', a: true, b: false },
+      ] } }] } },
 
     { id: 'reflection', nav: 'Reflection', wide: true, title: ['The brief is rarely', 'the real problem'],
       blocks: [
