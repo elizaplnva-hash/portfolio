@@ -1,0 +1,22 @@
+---
+interface Item { name: string; sub: string; tag: string; rows: { k: string; v: string }[] }
+interface Props { items: Item[]; note?: string }
+const { items, note } = Astro.props;
+const ini = (n: string) => n.split(' ').map((w) => w[0]).join('');
+// decorative QR-like grid, same pattern on every card
+const cells = [1,1,1,0,1,0,1,1,1, 1,0,1,0,0,1,1,0,1, 1,1,1,0,1,0,1,1,1, 0,0,0,1,1,0,0,1,0, 1,0,1,1,0,1,1,0,1, 0,1,0,0,1,0,0,1,1, 1,1,1,0,0,1,0,1,0, 1,0,1,0,1,1,1,0,1, 1,1,1,0,1,0,1,1,0];
+---
+<div class="ps">
+  {items.map((it, i) => (
+    <article class="ps-c" style={`--i:${i}`}>
+      <header class="ps-h">
+        <span class="ps-av" aria-hidden="true">{ini(it.name)}</span>
+        <span class="ps-id"><b>{it.name}</b><small>{it.sub}</small></span>
+        <svg class="ps-qr" viewBox="0 0 9 9" aria-hidden="true">{cells.map((on, k) => on ? <rect x={k % 9} y={Math.floor(k / 9)} width="1" height="1" rx=".2" /> : null)}</svg>
+      </header>
+      <span class="ps-tag">{it.tag}</span>
+      <dl>{it.rows.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}</dl>
+    </article>
+  ))}
+  {note && <p class="ps-note">{note}</p>}
+</div>

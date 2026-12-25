@@ -1,0 +1,16 @@
+---
+interface Props { lead: { value: string; label: string; note: string }; done: string; todo: string; items: { t: string; on?: boolean }[] }
+const { lead, done, todo, items } = Astro.props;
+const on = items.filter((x) => x.on); const off = items.filter((x) => !x.on);
+---
+<div class="bd">
+  <div class="bd-top"><b class="bd-v">{lead.value}</b><span><b>{lead.label}</b><small>{lead.note}</small></span></div>
+  <div class="bd-g">
+    <p class="bd-l">{done}</p>
+    <ul class="bd-on">{on.map((x, i) => <li style={`--i:${i}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{x.t}</li>)}</ul>
+  </div>
+  <div class="bd-g">
+    <p class="bd-l">{todo}</p>
+    <ul class="bd-off">{off.map((x, i) => <li style={`--i:${i + on.length}`}>{x.t}</li>)}</ul>
+  </div>
+</div>
