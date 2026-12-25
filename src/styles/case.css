@@ -1424,7 +1424,7 @@ html:has(.cp-story.dk), body:has(.cp-story.dk) { background: #0b0b0a; }
 .ph.board, .stage .ph.board { background: none; overflow: visible; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 2.4vw, 36px); transform: none; transition: none; text-align: left; color: var(--ink); }
 .bd { width: 100%; max-width: 560px; display: grid; gap: 12px; }
 .bd-top { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 20px; padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 26px); box-shadow: 0 1px 3px rgba(17,17,17,.05), 0 10px 30px rgba(40,50,140,.10); }
-.bd-v { font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: var(--af); white-space: nowrap; }
+.ph.board .bd-v, .stage .ph.board .bd-v { font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: var(--af); white-space: nowrap; }
 .bd-top span { display: flex; flex-direction: column; }
 .bd-top span b { font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
 .bd-top small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
