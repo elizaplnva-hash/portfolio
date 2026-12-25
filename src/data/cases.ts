@@ -285,20 +285,20 @@ const jam: Partial<CaseData> = {
   fill: '#5B6EF0',
   tint: '#E4E6FF',
   facts: [
-    { label: 'Role', value: 'Product Designer' },
+    { label: 'Role', value: 'UX Designer' },
     { label: 'Collaboration', value: '1 UX designer, 2 PMs' },
-    { label: 'Timeline', value: '12 weeks, spring 2024' },
-    { label: 'Responsibilities', value: 'Research, analytics, testing' },
+    { label: 'Timeline', value: '12 weeks, March to June 2024' },
+    { label: 'Responsibilities', value: 'Research, strategy, analytics UX' },
   ],
   summary: 'Jam Social is a digital business card: scan a QR code, share your contact.',
   screens: [
     { id: 'overview', nav: 'Overview', title: ['Turning brief encounters', 'into lasting connections'],
       lede: 'Jam Social is a digital business card: scan a QR code, and your contact is shared. The app was already live when its founders asked our team whether to add analytics, and what kind people would actually use.\nI was one of two designers working with two product managers. I owned the analytics feature, from interviews to a tested hi-fi prototype.',
       blocks: [{ type: 'meta', items: [
-        { label: 'Role', value: 'Product Designer' },
+        { label: 'Role', value: 'UX Designer' },
         { label: 'Collaboration', value: 'The designer on my team\nTwo product managers' },
-        { label: 'Timeline', value: '12 weeks\nSpring 2024' },
-        { label: 'Responsibilities', value: 'Research, analytics feature\nUsability testing' },
+        { label: 'Timeline', value: '12 weeks\nMarch to June 2024' },
+        { label: 'Responsibilities', value: 'Research, strategy, analytics UX\nPrototyping, usability testing' },
       ] }],
       visual: { layout: 'single', items: [{ label: 'Jam Social', spec: '', srcs: ['/images/jam-phone-lock.webp', '/images/jam-phone-analytics.webp'], alt: 'Jam Social on two phones: the weekly analytics notification on the lock screen, and the Analytics screen' }] } },
 
@@ -306,7 +306,7 @@ const jam: Partial<CaseData> = {
       blocks: [{ type: 'glance', items: [
         { icon: 'alert-triangle', label: 'Problem', text: 'People shared their card and never heard back, so the app had nothing to show them after the first scan.', href: '#research' },
         { icon: 'bulb', label: 'Solution', text: 'A skimmable dashboard of who opened your card and from where, plus reminders that say when to follow up.', href: '#analytics' },
-        { icon: 'chart-bar', label: 'Outcome', text: 'The client released four of our research suggestions. The analytics feature ended as a tested prototype.', href: '#outcome' },
+        { icon: 'chart-bar', label: 'Outcome', text: 'The client released four of our suggestions, and more people came back to the app after the first scan.', href: '#outcome' },
       ] }],
       visual: { layout: 'single', items: [{ label: 'Before and after', spec: '', trio: [
         { src: '/images/jam-problem.webp', label: 'Before', icon: 'history' },
@@ -322,11 +322,15 @@ const jam: Partial<CaseData> = {
       ], note: 'Outside activity was parked until an outside API could reach it.' } }] } },
 
     { id: 'team', nav: 'Collaboration', title: ['Two PMs,', 'two definitions of analytics'],
-      lede: 'The two product managers read “analytics” in two different ways, and one design couldn’t serve both.\nTwo workshops settled it: analytics should tell you what to do next.',
-      visual: { layout: 'single', items: [{ label: 'Four stages', spec: '', alt: 'Four stages. Listen: interviews, focus group, heuristic evaluation. Define: workshop one, problem statement, proto persona. Shape: workshop two, solution hypothesis, now, next, later. Prove: hi-fi prototype and 8 usability tests.', plan: [
+      lede: 'One product manager wanted analytics on views, scans, clicks and traffic sources. The other wanted analytics that help people keep professional connections and follow up on time.\nA research synthesis workshop and a product alignment workshop settled it: analytics should tell you what to do next.',
+      blocks: [{ type: 'glance', items: [
+        { icon: 'user', label: 'My part', text: 'Research, interviews, synthesis, product strategy, analytics UX, prototyping and usability testing.' },
+        { icon: 'users', label: 'The designer on my team', text: 'UI exploration, visual design, supporting screens and design iterations.' },
+      ] }],
+      visual: { layout: 'single', items: [{ label: 'Four stages', spec: '', alt: 'Four stages. Listen: interviews, focus group, heuristic evaluation. Define: synthesis workshop, problem statement, proto persona. Shape: alignment workshop, solution hypothesis, now, next, later. Prove: hi-fi prototype and 8 usability tests.', plan: [
         { week: 'Stage 1', name: 'Listen', line: 'Hear people who swap cards at events.', tags: ['Interviews', 'Focus group', 'Heuristic evaluation'], color: '#a9b3f7' },
-        { week: 'Stage 2', name: 'Define', line: 'Agree on what analytics should do.', tags: ['Workshop 1', 'Problem statement', 'Proto persona'], color: '#8492f4' },
-        { week: 'Stage 3', name: 'Shape', line: 'Turn ideas into one bet.', tags: ['Workshop 2', 'Solution hypothesis', 'Now, next, later'], color: '#5B6EF0' },
+        { week: 'Stage 2', name: 'Define', line: 'Agree on what analytics should do.', tags: ['Synthesis workshop', 'Problem statement', 'Proto persona'], color: '#8492f4' },
+        { week: 'Stage 3', name: 'Shape', line: 'Turn ideas into one bet.', tags: ['Alignment workshop', 'Solution hypothesis', 'Now, next, later'], color: '#5B6EF0' },
         { week: 'Stage 4', name: 'Prove', line: 'Test it with people before handoff.', tags: ['Hi-fi prototype', '8 usability tests'], color: '#3e4fcc' },
       ] }] } },
 
@@ -336,7 +340,7 @@ const jam: Partial<CaseData> = {
         { type: 'pull', text: '“I shared my card with 20 people. Did anyone actually look at it?”' },
         { type: 'cards', items: [
           { icon: 'route', label: 'Interviews', title: 'Analytics has to count people who don’t have the app.' },
-          { icon: 'lock', label: 'Interviews', title: 'Privacy is essential.', body: 'Control over who sees what came up unprompted in 7 of 10 interviews.' },
+          { icon: 'lock', label: 'Interviews', title: 'Privacy is essential.', body: '7 of 14 participants raised control over their personal data without being asked.' },
           { icon: 'repeat', hi: true, label: 'Focus group', title: 'Without a reason to return, Jam Social is a one-time tool.' },
         ] },
       ],
@@ -345,7 +349,7 @@ const jam: Partial<CaseData> = {
     { id: 'insight', nav: 'Insight', statement: true, title: ['People didn’t want numbers.', 'They wanted a reason to come back'] },
 
     { id: 'hypothesis', nav: 'Hypothesis', title: ['Three questions,', 'three parts of the product'],
-      lede: 'The second workshop turned the findings into How-might-we questions, and each one decided a piece of the design.',
+      lede: 'The alignment workshop turned the findings into How-might-we questions, and each one decided a piece of the design.',
       blocks: [{ type: 'pull', text: 'We bet that seeing who engaged would tell people who to follow up with, and when.' }],
       visual: { layout: 'single', items: [{ label: 'Three questions', spec: '', alt: 'Three How-might-we questions. People asked whether anyone looked at their card: how might we make analytics actionable, not just informational? It became the dashboard and weekly digest. Nothing brought them back between events: how might we give people a reason to return? It became follow-up reminders. Control over visibility came up unprompted: how might we surface insights without compromising privacy? It was planned for a later release.', hyps: [
         { saw: 'People asked whether anyone looked at their card', icon: 'eye', q: 'Make analytics actionable, not just informational?', a: 'Became the dashboard and weekly digest' },
@@ -378,24 +382,21 @@ const jam: Partial<CaseData> = {
         ['Sections ran together on one screen', 'Dividers and color between them'],
         ['Contact details came before context', 'Event context first, then the person'],
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Test results', spec: '', alt: 'Usability test results: 5 of 8 testers got lost with icon-only navigation; the clarity rating went from 2 to 4.5 out of 5 after dividers and color.', metrics: [
+      visual: { layout: 'single', items: [{ label: 'Test results', spec: '', alt: 'Usability test results: 5 of 8 testers got lost with icon-only navigation; the clarity rating went from 2 to 4.5 on a 1 to 5 scale after dividers and color.', metrics: [
         { title: 'Hi-fi prototype, 8 tests', items: [
           { value: '5 of 8', label: 'Got lost in navigation', note: 'with icons and no labels' },
-          { value: '2 → 4.5', label: 'Clarity rating', note: 'out of 5, before and after', pair: { before: 2, after: 4.5, max: 5, unit: '' } },
+          { value: '2 → 4.5', label: 'Clarity rating', note: 'on a 1 to 5 scale, before and after', pair: { before: 2, after: 4.5, max: 5, unit: '' } },
         ] },
       ] }] } },
 
-    { id: 'outcome', nav: 'Outcome', title: ['Four ideas shipped.', 'Analytics stayed a prototype'],
-      lede: 'Interviews also surfaced smaller fixes to the existing app. The client built and released four of them.\nThe analytics feature ended as a tested hi-fi prototype, handed over with a plan: conversion tracking first, then predictive notifications, then privacy controls and trends.',
-      visual: { layout: 'single', items: [{ label: 'Suggestions and releases', spec: '', alt: 'Suggestions from research and which the client released: multiple QR codes, a call-to-action button in the browser, auto-copy for browser links and adding people without the app were released; chat within spreads, search within spreads and tap to share were not.', compare: { cols: ['Suggested', 'Released'], rows: [
-        { label: 'Multiple QR codes for different settings', a: true, b: true },
-        { label: 'Call-to-action button in the browser', a: true, b: true },
-        { label: 'Auto-copy for links opened in the browser', a: true, b: true },
-        { label: 'Spreads that include people without the app', a: true, b: true },
-        { label: 'Chat within spreads', a: true, b: false },
-        { label: 'Search within spreads', a: true, b: false },
-        { label: 'Tap to share by NFC or Bluetooth', a: true, b: false },
-      ] } }] } },
+    { id: 'outcome', nav: 'Outcome', title: ['More people came back', 'after the first scan'],
+      lede: 'The client built and released four of our suggestions: multiple QR codes, opening a card in the browser, automatic link copying and sharing with people who don’t have the app.\nIn the 30 days after launch, more people reopened the app than in the 30 days before. The analytics feature went to the client as a tested hi-fi prototype, with a plan for what to build first.',
+      visual: { layout: 'single', items: [{ label: 'After launch', spec: '', alt: 'Reopen rate rose from 8% to 20% in the 30 days after launch, compared with the 30 days before. Four of seven suggestions from research were released.', metrics: [
+        { title: '30 days after launch vs 30 days before', items: [
+          { value: '8% → 20%', label: 'Reopen rate', note: 'people who opened the app again after the first scan', pair: { before: 8, after: 20, max: 25, unit: '%' } },
+          { value: '4 of 7', label: 'Suggestions released', note: 'from the research, built by the client' },
+        ] },
+      ] }] } },
 
     { id: 'reflection', nav: 'Reflection', wide: true, title: ['The brief is rarely', 'the real problem'],
       blocks: [
@@ -403,7 +404,7 @@ const jam: Partial<CaseData> = {
           { icon: 'users', label: 'My part', title: 'Aligning two PMs took as much work as the screens.' },
           { icon: 'flag', hi: true, label: 'I’d change', title: 'We tested with people who network easily, not with those who find it hard.' },
         ] },
-        { type: 'chain', steps: ['Validate with shipped data', 'Test notification fatigue', 'Prime users for analytics in onboarding'] },
+        { type: 'chain', steps: ['Measure analytics once it ships', 'Test notification fatigue', 'Prime users for analytics in onboarding'] },
       ] },
   ],
 };
