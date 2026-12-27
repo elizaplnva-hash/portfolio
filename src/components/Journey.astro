@@ -1,0 +1,16 @@
+---
+interface Props { stages: { name: string; mood: number; pain: string; low?: boolean }[]; note?: { lead: string; text: string } }
+const { stages, note } = Astro.props;
+const n = stages.length; const max = Math.max(...stages.map((s) => s.mood));
+const pts = stages.map((s, i) => `${((i + .5) / n) * 100},${12 + (1 - s.mood / max) * 76}`).join(' ');
+---
+<div class="jr">
+  <div class="jr-c">
+    <svg class="jr-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    {stages.map((s, i) => <i class:list={['jr-d', { low: s.low }]} style={`--x:${((i + .5) / n) * 100}%;--y:${12 + (1 - s.mood / max) * 76}%;--i:${i}`}></i>)}
+  </div>
+  <ol class="jr-s">
+    {stages.map((s, i) => <li class:list={{ low: s.low }} style={`--i:${i}`}><b>{s.name}</b><span>{s.pain}</span></li>)}
+  </ol>
+  {note && <p class="jr-n"><b>{note.lead}</b> {note.text}</p>}
+</div>

@@ -8,7 +8,7 @@ export type Visual =
   | { layout: 'row'; items: Ph[] };            // three phones in a row
 export interface ShowScreen { id: string; nav: string; ch?: string; kind: 'soon' | 'intro' | 'full' | 'slide' | 'grid' | 'pair' | 'v2a' | 'v3s' | 'v2s' | 'v3h' | 'v3l' | 'v4d' | 'v3c' | 'stack' | 'outro'; tone: string; title?: string; lede?: string; link?: { label: string; href: string }; links?: { label: string; href: string }[]; twin?: string[]; pages?: boolean; cut?: number; fit?: boolean; fill?: boolean; flush?: boolean; asp?: number; flushLeft?: boolean; pad?: boolean; zoom?: boolean; flushBoth?: boolean; cols?: boolean; swap?: boolean; src?: string; alt?: string; cells?: { label?: string; spec?: string; src?: string; alt?: string; pos?: string; fit?: boolean; bg?: string }[]; caption?: string; label?: string }
 export interface Show { oneLiner: string; meta: { label: string; value: string }[]; about: { text: string; credits: { label: string; value: string }[] }; screens: ShowScreen[]; closing?: { title: string; lede: string }; next?: { slug: string; name: string } }
-export interface Ph { label: string; spec: string; personas?: { items: { name: string; sub: string; tag: string; rows: { k: string; v: string }[] }[]; note?: string }; board?: { lead: { value: string; label: string; note: string }; done: string; todo: string; items: { t: string; on?: boolean }[] }; src?: string; srcs?: string[]; combo?: string[]; audit?: { name: string; logo: string; phone: string; cards: { tag: 'Sending' | 'Swap' | 'Risk exposure' | 'Clarity'; text: string }[] }[]; reviews?: { tag: string; text: string; source: 'appstore' | 'reddit' | 'github'; meta: string; from?: string }[]; evid?: { top: { lead: string; source?: string; items: { value: string; scope?: string; text: string }[] }; frames: { ratio?: string; shots: { src: string; name: string; alt: string; logo: string }[]; plan?: { week: string; name: string; line: string; tags: string[]; color: string }[]; finds?: { kind: 'first' | 'deeper'; tag: string; icon: string; text: string }[] }[] }; soft?: boolean; pan?: { src: string; wide?: boolean; alt?: string; marks?: { n: number; x: number; y: number }[] }[]; scroll?: boolean; sys?: boolean; cost?: { on: number; total: number; value: string; text: string; ring: number; ringText: string; source: string }; stages?: { items: { value: string; icon?: string; stage: string; metric: string; what: string; how: string }[]; note?: string }; hyps?: { saw: string; q: string; a: string; icon?: string }[]; stats?: { lead: string; items: { value: string; text: string; label?: string }[]; source?: string; nopct?: boolean }; metrics?: { title: string; items: { value: string; label: string; note: string; wide?: boolean; pair?: { before: number; after: number; max: number; unit: string } }[] }[]; scope?: { name: string; why: string; d: 'keep' | 'limit' | 'cut' }[]; compare?: { cols: string[]; rows: { label: string; a: boolean | 'part'; b: boolean | 'part' }[]; note?: string }; zoom?: boolean; pad?: boolean; bleed?: boolean; peek?: boolean; twin?: { src: string }[]; slide?: boolean; pn?: string; dm?: boolean; wipph?: boolean; big?: boolean; noconf?: boolean; cut?: string; chain?: { icon: string; label: string }[]; flat?: boolean; trio?: { src?: string; label?: string; icon?: string; facts?: { caption: string; items: { value: string; label: string }[] } }[]; alt?: string; flip?: boolean; matrix?: { title: string; cols: { name: string; logo: string }[]; groups: { label: string; rows: { label: string; v: boolean[] }[] }[] }; voices?: { num: string; label: string; quote: string; who: string; sub?: string; tag: string; tagIcon: string }[]; finds?: { icon: string; cat: string; level: 'catastrophe' | 'major' | 'minor'; score: string; title: string; text: string; src: string; pos?: string; alt?: string }[] }   // srcs = transparent device renders composed on the tint
+export interface Ph { label: string; spec: string; journey?: { stages: { name: string; mood: number; pain: string; low?: boolean }[]; note?: { lead: string; text: string } }; personas?: { items: { name: string; sub: string; tag: string; rows: { k: string; v: string }[] }[]; note?: string }; board?: { lead: { value: string; label: string; note: string }; done: string; todo: string; items: { t: string; on?: boolean }[] }; src?: string; srcs?: string[]; combo?: string[]; audit?: { name: string; logo: string; phone: string; cards: { tag: 'Sending' | 'Swap' | 'Risk exposure' | 'Clarity'; text: string }[] }[]; reviews?: { tag: string; text: string; source: 'appstore' | 'reddit' | 'github'; meta: string; from?: string }[]; evid?: { top: { lead: string; source?: string; items: { value: string; scope?: string; text: string }[] }; frames: { ratio?: string; shots: { src: string; name: string; alt: string; logo: string }[]; plan?: { week: string; name: string; line: string; tags: string[]; color: string }[]; finds?: { kind: 'first' | 'deeper'; tag: string; icon: string; text: string }[] }[] }; soft?: boolean; pan?: { src: string; wide?: boolean; alt?: string; marks?: { n: number; x: number; y: number }[] }[]; scroll?: boolean; sys?: boolean; cost?: { on: number; total: number; value: string; text: string; ring: number; ringText: string; source: string }; stages?: { items: { value: string; icon?: string; stage: string; metric: string; what: string; how: string }[]; note?: string }; hyps?: { saw: string; q: string; a: string; icon?: string }[]; stats?: { lead: string; items: { value: string; text: string; label?: string }[]; source?: string; nopct?: boolean }; metrics?: { title: string; items: { value: string; label: string; note: string; wide?: boolean; pair?: { before: number; after: number; max: number; unit: string } }[] }[]; scope?: { name: string; why: string; d: 'keep' | 'limit' | 'cut' }[]; compare?: { cols: string[]; rows: { label: string; a: boolean | 'part'; b: boolean | 'part' }[]; note?: string }; zoom?: boolean; pad?: boolean; bleed?: boolean; peek?: boolean; twin?: { src: string }[]; slide?: boolean; pn?: string; dm?: boolean; wipph?: boolean; big?: boolean; noconf?: boolean; cut?: string; chain?: { icon: string; label: string }[]; flat?: boolean; trio?: { src?: string; label?: string; icon?: string; facts?: { caption: string; items: { value: string; label: string }[] } }[]; alt?: string; flip?: boolean; matrix?: { title: string; cols: { name: string; logo: string }[]; groups: { label: string; rows: { label: string; v: boolean[] }[] }[] }; voices?: { num: string; label: string; quote: string; who: string; sub?: string; tag: string; tagIcon: string }[]; finds?: { icon: string; cat: string; level: 'catastrophe' | 'major' | 'minor'; score: string; title: string; text: string; src: string; pos?: string; alt?: string }[] }   // srcs = transparent device renders composed on the tint
 
 export type Block =
   | { type: 'meta'; items: { label: string; value: string }[] }
@@ -281,8 +281,8 @@ const jam: Partial<CaseData> = {
     title: 'A product people use once <em>and forget?</em>',
     lede: 'I find the reason to come back, then design it.',
   },
-  accent: '#5B6EF0',
-  fill: '#5B6EF0',
+  accent: '#5963FF',
+  fill: '#5963FF',
   tint: '#E4E6FF',
   facts: [
     { label: 'Role', value: 'UX Designer' },
@@ -309,17 +309,29 @@ const jam: Partial<CaseData> = {
         { icon: 'chart-bar', label: 'Outcome', text: 'The client released four of our suggestions, and more people came back to the app after the first scan.', href: '#outcome' },
       ] }],
       visual: { layout: 'single', items: [{ label: 'Before and after', spec: '', trio: [
-        { src: '/images/jam-problem.webp', label: 'Before', icon: 'history' },
-        { src: '/images/jam-hifi.webp', label: 'After', icon: 'sparkles' },
-      ], alt: 'Before: the existing Jam Social app with sign-up, the QR code card and the Jams form. After: the Instagram clicks screens with clicks per day and top demographics by job title.' }] } },
+        { src: '/images/jam-f-old-jams.webp', label: 'Before', icon: 'history' },
+        { src: '/images/jam-f-analytics.webp', label: 'After', icon: 'sparkles' },
+      ], alt: 'Before: the existing Jam Social app, a list of contact links with nothing about who opened them. After: the new Analytics screen with views, new contacts and clicks per link for the last 7 days.' }] } },
 
     { id: 'client', nav: 'Client ask', title: ['Build it first,', 'test it later'],
-      lede: 'Midway through, the founders asked us to start building analytics without validating it first.\nOur heuristic review and stakeholder interview showed a hard limit: Jam Social could count what happened on the card, like a tap on your LinkedIn button, but nothing after it.\nSo we changed the question. Not whether to add analytics, but which numbers would bring people back.',
+      lede: 'The update the founders planned centered on a heatmap of how people use their profile. Midway through, they asked us to start building analytics without validating it first.\nOur heuristic review and stakeholder interview showed a hard limit: Jam Social could count what happened on the card, like a tap on your LinkedIn button, but nothing after it.\nSo we changed the question. Not whether to add analytics, but which numbers would bring people back.',
       visual: { layout: 'single', items: [{ label: 'What the app could count', spec: '', alt: 'What Jam Social could count: card views and taps on each link. What it could not: activity on LinkedIn or Instagram after the tap.', compare: { cols: ['Could count', 'Couldn’t'], rows: [
         { label: 'Card views', a: true, b: false },
         { label: 'Taps on each link on the card', a: true, b: false },
         { label: 'What happens on LinkedIn or Instagram after the tap', a: false, b: true },
       ], note: 'Outside activity was parked until an outside API could reach it.' } }] } },
+
+    { id: 'audit', nav: 'Audit', title: ['First, we audited', 'the app people already had'],
+      lede: 'Before the interviews, we reviewed the live app and the tools people already used to share contacts.',
+      blocks: [{ type: 'cards', items: [
+        { icon: 'help-circle', label: 'Heuristic review', title: 'How-to help lived only on the website, not in the app.' },
+        { icon: 'circle-x', label: 'Heuristic review', title: 'Pop-ups closed from the bottom, not the usual top corner.' },
+        { icon: 'link', hi: true, label: 'Competitors', title: 'LinkedIn’s QR code and Linktree already shared contacts and links.' },
+      ] }],
+      visual: { layout: 'single', items: [{ label: 'The app before analytics', spec: '', alt: 'Two screens of the existing Jam Social app: sign-up with only a name field and no guidance, and the QR scanner, which closes with an X at the bottom of the screen.', trio: [
+        { src: '/images/jam-f-old-onboard.webp', label: 'No guide in the app', icon: 'help-circle' },
+        { src: '/images/jam-f-old-scan.webp', label: 'Close at the bottom', icon: 'circle-x' },
+      ] }] } },
 
     { id: 'team', nav: 'Collaboration', title: ['Two PMs,', 'two definitions of analytics'],
       lede: 'One product manager wanted analytics on views, scans, clicks and traffic sources. The other wanted analytics that help people keep professional connections and follow up on time.\nA research synthesis workshop and a product alignment workshop settled it: analytics should tell you what to do next.',
@@ -357,10 +369,20 @@ const jam: Partial<CaseData> = {
         ] },
       ] } }] } },
 
-    { id: 'insight', nav: 'Insight', statement: true, title: ['People didn’t want numbers.', 'They wanted a reason to come back'] },
+    { id: 'insight', nav: 'Insight', title: ['People didn’t want numbers.', 'They wanted a reason to come back'],
+      lede: 'Mark’s journey map put the lowest point at the event itself, and the biggest opening right after it.',
+      visual: { layout: 'single', items: [{ label: 'Mark’s journey', spec: '', alt: 'Mark’s journey in five stages: discovery, profile setup, exploration, networking and analytics. Mood dips during exploration and is lowest at networking, where crowds make him anxious. The opportunity: networking tips and meaningful follow-up after events.', journey: {
+        stages: [
+          { name: 'Discovery', mood: 2, pain: 'Didn’t know the app existed' },
+          { name: 'Profile setup', mood: 2, pain: 'Setup takes too long' },
+          { name: 'Exploration', mood: 1, pain: 'Hard to find features and analytics', low: true },
+          { name: 'Networking', mood: 0, pain: 'Anxious in large crowds', low: true },
+          { name: 'Analytics', mood: 2, pain: 'Numbers are hard to read, privacy worries' },
+        ],
+        note: { lead: 'Opportunity:', text: 'networking tips and meaningful follow-up after the event.' } } }] } },
 
     { id: 'hypothesis', nav: 'Hypothesis', title: ['Three questions,', 'three parts of the product'],
-      lede: 'The alignment workshop turned the findings into How-might-we questions, and each one decided a piece of the design.',
+      lede: 'Our workshops set three goals: analytics that helps, a reason to come back, and data kept safe. Each How-might-we question decided a piece of the design.',
       blocks: [{ type: 'pull', text: 'We bet that seeing who engaged would tell people who to follow up with, and when.' }],
       visual: { layout: 'single', items: [{ label: 'Three questions', spec: '', alt: 'Three How-might-we questions. People asked whether anyone looked at their card: how might we make analytics actionable, not just informational? It became the dashboard and weekly digest. Nothing brought them back between events: how might we give people a reason to return? It became follow-up reminders. Control over visibility came up unprompted: how might we surface insights without compromising privacy? It was planned for a later release.', hyps: [
         { saw: 'People asked whether anyone looked at their card', icon: 'eye', q: 'Make analytics actionable, not just informational?', a: 'Became the dashboard and weekly digest' },
@@ -375,7 +397,9 @@ const jam: Partial<CaseData> = {
         { icon: 'briefcase', title: 'Top job titles', body: 'Who opens your Jams' },
         { icon: 'bell', hi: true, title: 'Weekly digest', body: 'Arrives as a notification' },
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Analytics', spec: '', src: '/images/jam-analytics.webp', zoom: true, alt: 'The new Analytics screen and the New Spreads weekly trends' }] } },
+      visual: { layout: 'single', items: [{ label: 'Analytics', spec: '', alt: 'Three Analytics screens: the summary with views and clicks per link, New Spreads with weekly trends and top industries, and Instagram clicks by day with top job titles.', trio: [
+        { src: '/images/jam-f-analytics.webp' }, { src: '/images/jam-f-spreads.webp' }, { src: '/images/jam-f-instagram.webp' },
+      ] }] } },
 
     { id: 'followups', nav: 'Follow-ups', title: ['Analytics says who.', 'Reminders say when'],
       lede: 'Each connection gets a profile with event history, talking points and notes.',
@@ -385,9 +409,15 @@ const jam: Partial<CaseData> = {
         { icon: 'calendar-search', title: 'Event suggestions', body: 'Networking events worth attending' },
         { icon: 'coffee', title: 'Coffee chat refreshers', body: 'A reminder before you meet' },
       ] }],
-      visual: { layout: 'single', items: [{ label: 'Follow-ups', spec: '', src: '/images/jam-follow.webp', alt: 'Jam Social: Notifications, Calendar and a connection Profile' }] } },
+      visual: { layout: 'single', items: [{ label: 'Follow-ups', spec: '', alt: 'The follow-up flow in four screens: a weekly analytics report on the lock screen, notifications that suggest who to follow up with, a profile with where you met and talking points, and a calendar with networking events and coffee chats.', trio: [
+        { src: '/images/jam-f-lock.webp', label: 'Weekly report', icon: 'bell' },
+        { src: '/images/jam-f-notify.webp', label: 'Follow up', icon: 'user' },
+        { src: '/images/jam-f-profile.webp', label: 'Talking points', icon: 'message' },
+        { src: '/images/jam-f-calendar.webp', label: 'Meeting', icon: 'calendar' },
+      ] }] } },
 
     { id: 'testing', nav: 'Validation', title: ['8 usability tests,', '3 changes'],
+      lede: 'I wrote the test script. People saw the current app first, then got a weekly report notification and talked through the prototype aloud.',
       blocks: [{ type: 'table', head: ['What we saw', 'What changed'], rows: [
         ['Icons alone on the bottom navigation', 'A text label under each icon'],
         ['Sections ran together on one screen', 'Dividers and color between them'],
